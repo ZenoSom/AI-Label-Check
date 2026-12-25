@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob: data:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <meta
+      name="description"
+      content="Check JPG, PNG, and WebP images locally for C2PA and IPTC/XMP AI metadata, and download a metadata-stripped copy."
+    />
+    <title>AI Label Check</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <svg
+            class="brand-mark"
+            width="24"
+            height="24"
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="2" />
+            <path d="M8.5 14.5L12 18L19.5 10.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="20.5" cy="7.5" r="2" fill="currentColor" />
+          </svg>
+          <h1 class="brand-name">AI Label Check</h1>
+        </div>
+        <span class="privacy-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          <span>Local · Never stored</span>
+        </span>
+      </div>
+    </header>
+
+    <main id="main-content" class="container main-content" tabindex="-1">
+      <section class="uploader-section" aria-label="Image upload">
+        <div id="drop-zone" class="drop-zone" data-dragging="false">
+          <input
+            id="file-input"
+            type="file"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            class="visually-hidden"
+            tabindex="-1"
+            aria-hidden="true"
+          />
+          <div class="drop-zone-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="2.5" />
+              <circle cx="8.5" cy="9.5" r="1.5" />
+              <path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18" />
+            </svg>
+          </div>
+          <p class="drop-title">Drop JPG, PNG, or WebP</p>
+          <p class="drop-constraints">Max 10 MB · C2PA &amp; IPTC/XMP check</p>
+          <button type="button" id="choose-btn" class="btn btn-primary">
+            Choose image
+          </button>
+        </div>
+
+        <p class="quiet-note">
+          No marker does not prove an image is real. Files stay in your browser and are never modified or stored.
+        </p>
+
+        <div id="loading-panel" class="status-panel" hidden>
+          <label for="inspect-progress" id="loading-text">Checking image…</label>
+          <progress id="inspect-progress" class="inspect-progress"></progress>
+        </div>
+
+        <div id="error-banner" class="error-banner" role="alert" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v4m0 4h.01" />
+          </svg>
+          <p id="error-message" class="error-text"></p>
+        </div>
+      </section>
+
+      <div id="live-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+      <section id="result-root" class="result-root" aria-label="Inspection results" hidden></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="about-card">
+          <h2 class="about-heading">About me</h2>
+          <p class="about-text">
+            Built by <strong>Somnath Singh</strong> · IITJ ·
+            <a href="https://somnath.online" target="_blank" rel="noopener noreferrer" class="about-link">somnath.online</a>
+          </p>
+          <p class="about-subtext">
+            A privacy-first tool to inspect C2PA and IPTC/XMP metadata and download a cleaned copy directly in your
+            browser — zero uploads or tracking.
+          </p>
+          <div class="license-bar">
+            <p class="copyright-line">© 2026 Somnath Singh · MIT License</p>
+            <details class="license-disclosure">
+              <summary>MIT License</summary>
+              <pre class="license-text" role="region" aria-label="MIT License text" tabindex="0"><code>MIT License
+
+Copyright (c) 2026 Somnath Singh
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</code></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
